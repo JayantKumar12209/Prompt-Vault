@@ -13,14 +13,18 @@
   },
   "scripts": {
     "dev:backend": "npm run dev -w @prompt-vault/backend",
+    "dev:frontend": "npm run dev -w @prompt-vault/frontend",
     "build:shared": "tsc -b shared",
     "typecheck:shared": "tsc --noEmit -p shared/tsconfig.json",
     "test:shared": "npm run build:shared && node --test shared/test/*.test.mjs",
     "build:backend": "npm run build -w @prompt-vault/backend",
     "typecheck:backend": "npm run typecheck -w @prompt-vault/backend",
-    "build": "npm run build:shared && npm run build:backend",
-    "typecheck": "npm run typecheck:shared && npm run typecheck:backend",
-    "test": "npm run test:shared && npm run test -w @prompt-vault/backend"
+    "build:frontend": "npm run build:shared && npm run build -w @prompt-vault/frontend",
+    "typecheck:frontend": "npm run build:shared && npm run typecheck -w @prompt-vault/frontend",
+    "test:frontend": "npm run build:shared && npm run test -w @prompt-vault/frontend",
+    "build": "npm run build:shared && npm run build:backend && npm run build -w @prompt-vault/frontend",
+    "typecheck": "npm run typecheck:shared && npm run typecheck:backend && npm run typecheck:frontend",
+    "test": "npm run test:shared && npm run test -w @prompt-vault/backend && npm run test -w @prompt-vault/frontend"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
