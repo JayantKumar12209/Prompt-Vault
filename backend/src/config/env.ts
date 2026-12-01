@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { z } from "zod";
+import { evaluateTrustProxy } from "./trust-proxy.js";
 
 const optionalUrl = z.preprocess(
   (value) => value === "" ? undefined : value,
@@ -12,7 +13,12 @@ const envSchema = z.object({
   FRONTEND_ORIGIN: z.string().url().default("http://localhost:5173"),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   DATABASE_URL: optionalUrl,
-  DIRECT_URL: optionalUrl
+  DIRECT_URL: optionalUrl,
+  // Number of reverse proxies in front of the API (see trust-proxy.ts). Unset = trust none.
+  TRUST_PROXY: z.string().trim().optional().refine(
+    (value) => evaluateTrustProxy(value).ok,
+    { message: "must be an exact proxy hop count (e.g. 1) or a list of IPs/CIDRs; 'true' is not allowed" }
+  )
 });
 
 const parsed = envSchema.safeParse(process.env);
