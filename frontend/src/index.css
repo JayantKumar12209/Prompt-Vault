@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (the <html> element gets "dark"). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Components use semantic colors (bg-surface, text-muted, ...), so
+ * switching theme only swaps these variables — no per-component dark: variants.
+ */
+:root {
+  --bg: #f6f6fb;
+  --surface: #ffffff;
+  --surface-2: #efeff7;
+  --line: #e1e1ee;
+  --fg: #15152b;
+  --muted: #5f5f7a;
+  --brand: #5b4ce6;
+  --brand-hover: #4a3bd1;
+  --brand-fg: #ffffff;
+  --brand-soft: #ecebfd;
+  --danger: #c42b38;
+  --danger-soft: #fdecee;
+  --success: #12804a;
+  --success-soft: #e5f6ed;
+}
+
+.dark {
+  --bg: #0c0c16;
+  --surface: #14141f;
+  --surface-2: #1c1c2c;
+  --line: #2b2b42;
+  --fg: #ececf7;
+  --muted: #9d9db8;
+  --brand: #8d80ff;
+  --brand-hover: #a398ff;
+  --brand-fg: #0c0c16;
+  --brand-soft: #25214b;
+  --danger: #ff7480;
+  --danger-soft: #3a1a21;
+  --success: #52d38d;
+  --success-soft: #12301f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-fg: var(--brand-fg);
+  --color-brand-soft: var(--brand-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background-color: var(--brand-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
