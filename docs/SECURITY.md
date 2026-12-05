@@ -55,7 +55,7 @@ Registration and login routes use rate limiting.
 
 This limit applies to authentication routes. It should not be interpreted as a global API rate limit.
 
-Correct client IP detection behind a reverse proxy still requires deployment verification.
+Behind a reverse proxy the limiter keys on `req.ip`, which is only the real client IP when `TRUST_PROXY` is set to the exact number of proxies. The setting is validated at startup (`backend/src/config/trust-proxy.ts`): it defaults to trusting none, and `true` and `/0` ranges are rejected because they would let clients spoof `X-Forwarded-For`. The correct hop count for the Vercel + Render setup still requires deployment verification; see `docs/DEPLOYMENT.md`.
 
 ### 2.4 Authentication and Resource Ownership
 

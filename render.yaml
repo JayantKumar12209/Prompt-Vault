@@ -1,0 +1,29 @@
+# Render Blueprint for the PromptVault API. See docs/DEPLOYMENT.md.
+# Secrets use `sync: false`, so Render asks for them in the dashboard and they never live in git.
+services:
+  - type: web
+    name: prompt-vault-api
+    runtime: node
+    plan: free
+    # Requires package-lock.json to include the frontend workspace (run `npm install` once and commit it).
+    # DIRECT_URL must be set at BUILD time too: `prisma generate` loads prisma.config.ts, which reads it.
+    buildCommand: npm ci && npm run build:shared && npm run build:backend
+    startCommand: npm run start -w @prompt-vault/backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      # Exact origin of the deployed frontend, e.g. https://prompt-vault.vercel.app (no trailing slash).
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      # Number of proxies in front of the API. Read docs/DEPLOYMENT.md ("TRUST_PROXY") before setting it.
+      - key: TRUST_PROXY
+        sync: false
