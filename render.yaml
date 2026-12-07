@@ -7,7 +7,7 @@ services:
     plan: free
     # Requires package-lock.json to include the frontend workspace (run `npm install` once and commit it).
     # DIRECT_URL must be set at BUILD time too: `prisma generate` loads prisma.config.ts, which reads it.
-    buildCommand: npm ci && npm run build:shared && npm run build:backend
+    buildCommand: npm ci --include=dev && npm run build:shared && npm run build:backend
     startCommand: npm run start -w @prompt-vault/backend
     healthCheckPath: /api/health
     envVars:
