@@ -1,6 +1,8 @@
 
 import express, { type Router } from "express";
 import helmet from "helmet";
+import { env } from "./config/env.js";
+import { parseTrustProxy } from "./config/trust-proxy.js";
 import { errorHandler } from "./middleware/error-handler.js";
 import { notFound } from "./middleware/not-found.js";
 import { originCheck } from "./middleware/origin-check.js";
@@ -21,6 +23,10 @@ export function createApp(
   collectionsRouterInstance: Router = collectionsRouter
 ) {
   const application = express();
+
+  // Needed so req.ip (used by the auth rate limiter) is the real client behind
+  // Render/Vercel. Defaults to false (trust no proxy) when TRUST_PROXY is unset.
+  application.set("trust proxy", parseTrustProxy(env.TRUST_PROXY));
 
   application.disable("x-powered-by");
   application.use(requestId);
